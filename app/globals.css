@@ -1,26 +1,135 @@
 @import "tailwindcss";
 
+/* =========================================
+   CSS Variables（light / dark 全色対応）
+   ========================================= */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* 背景 */
+  --bg: #FFF9E3;
+  --card: #EEDFC5;
+  --line: #B67C7B;
+  --deco: #C5928F;
+
+  /* テキスト */
+  --text: #6B4B4F;
+  --subText: #937977;
+
+  /* フォーム */
+  --inputBorder: #C7BAB3;
+  --inputBg: #F2EFED;
+  --inputShadow: #F5EEE6;
+
+  /* フォーム送信後 成功 / エラー */
+  --success: #89C3A1; 
+  --error: #D28B8B;   
+
+  /* ボタン */
+  --btn-text: #6B4B4F;
+  --btn-base: #E1B8AF;
+  --btn-outline: #B67C7B;
+  --btn-shadow: #8E5E58;
+
+  /* 文字縁取り */
+  --outline: #C5928F;
+
+  --font-oi: "Oi", serif;
+  --font-noto: "Noto Sans JP", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  --bg: #443030;
+  --card: #562626;
+  --line: #B67C7B;
+  --deco: #CFA4A2;
+
+  --text: #FFF9E3;
+  --subText: #EEDFC5;
+
+  --inputBorder: #8E5E58;
+  --inputBg: #A77872;
+  --inputShadow: #603434;
+
+  --success: #7BD8A6; 
+  --error: #E27D7D;   
+
+  --outline: #CFA4A2;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+
+.border-global-line {
+  border-color: var(--line);
 }
+
+.text-global-deco {
+  color: var(--deco);
+}
+
+.border-global-deco {
+  border-color: var(--deco); 
+}
+
+.text-global-deco { 
+  color: var(--deco); 
+}
+
+/* =========================================
+   🖼️ text-outline（light/dark 自動切り替え）
+   ========================================= */
+.text-outline-title {
+  color: var(--text);
+  -webkit-text-stroke: 5px var(--outline);
+  paint-order: stroke fill;
+
+  text-shadow:
+    3px 0 var(--outline),
+    -3px 0 var(--outline),
+    0 3px var(--outline),
+    0 -3px var(--outline);
+}
+
+.text-outline-footer {
+  color: var(--text);
+  -webkit-text-stroke: 4px var(--outline);
+  paint-order: stroke fill;
+
+  text-shadow:
+    2px 0 var(--outline),
+    -2px 0 var(--outline),
+    0 2px var(--outline),
+    0 -2px var(--outline);
+}
+
+/* =========================================
+  Utility クラス（Tailwindと並行利用OK）
+   ========================================= */
+.bg-global {
+  background-color: var(--bg);
+}
+
+.text-global {
+  color: var(--text);
+}
+
+.border-global-line {
+  border-color: var(--line);
+}
+
+.bg-card {
+  background-color: var(--card);
+}
+
+/* =========================================
+   🧱 Layout
+   ========================================= */
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  font-family: var(--font-noto);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+}
+
+.font-oi {
+  font-family: var(--font-oi);
 }

@@ -1,5 +1,8 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Design (Figma)
+Figmaデザインはこちら → [20251002ニュースサイト - React課題]https://www.figma.com/design/UJyldZRsOfrhekbUoQdfok/newsletter?node-id=0-1&t=mcI7L8jUJaLTwZv2-1
+
 ## Getting Started
 
 First, run the development server:
